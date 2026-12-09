@@ -18,7 +18,7 @@
 </head>
 <body>
   <h1>OpenOBD — Privacy Policy</h1>
-  <p class="updated">Last updated: 30 October 2026</p>
+  <p class="updated">Last updated: 9 December 2026</p>
 
   <p>OpenOBD (“OpenOBD”, “we”, “the app”) is built to respect your privacy. This policy
   explains what the app accesses on your device and how your information is handled.</p>
@@ -45,6 +45,18 @@
   <p>OpenOBD uses Bluetooth and your local network only to connect to your OBD2 (ELM327)
   adapter and read data from your vehicle. This communication is between your device and
   the adapter; no data is sent to us.</p>
+
+  <h2>Vehicle details lookup for US-market vehicles</h2>
+  <p>When the connected vehicle has a VIN built for the US market, OpenOBD sends that VIN
+  directly from your device to vPIC, the public vehicle database of the US National Highway
+  Traffic Safety Administration (NHTSA, a US government agency), to look up the vehicle’s
+  model and engine size. This happens at most once per vehicle each time the app runs, and
+  again when you tap “Look up details”. Only the VIN is sent; like any web request, NHTSA
+  also sees your device’s IP address. The request does not pass through the developer, and
+  the result (model and engine size) is stored only on your device. VINs of vehicles built
+  for other markets are not sent: for those, the model is recognised from the VIN on your
+  device. NHTSA handles requests under its own policies (see
+  <a href="https://www.nhtsa.gov">nhtsa.gov</a>).</p>
 
   <h2>Optional anonymous usage statistics</h2>
   <p>The app asks once whether you want to share anonymous usage statistics, and you can
