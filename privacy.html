@@ -18,58 +18,91 @@
 </head>
 <body>
   <h1>OpenOBD — Privacy Policy</h1>
-  <p class="updated">Last updated: 9 December 2026</p>
+  <p class="updated">Last updated: 28 December 2026</p>
 
   <p>OpenOBD (“OpenOBD”, “we”, “the app”) is built to respect your privacy. This policy
   explains what the app accesses on your device and how your information is handled.</p>
 
   <h2>Summary</h2>
-  <p>OpenOBD has no user accounts or advertising. Anonymous usage statistics are
-  <strong>off by default</strong> and are sent only if you turn them on in Settings.
-  The developer does not receive your vehicle readings, VIN, detailed trip history, or
-  GPS routes. The app stores this information on your device.</p>
+  <p>OpenOBD has no user accounts and shows no ads. Your vehicle readings, trips and GPS routes
+  are stored on your device. They leave it only through features you turn on or use yourself:
+  iCloud Sync, Home Assistant, and sharing or emailing a report. The app contacts three services
+  on its own: RevenueCat for the Founder Pack, the Expo update service for app updates and, for
+  VINs in the North American format, a public US government vehicle database. Usage statistics
+  (Google Analytics for Firebase) are <strong>off by default</strong> and are sent only if you
+  turn them on. The details are below.</p>
 
-  <h2>Information stored on your device only</h2>
-  <p>All data the app creates — live vehicle readings, trip history, GPS routes, fuel
-  statistics, and diagnostic (fault-code) results — is stored locally on your device.
-  We do not operate servers that receive this data, and we do not sell or share it.</p>
+  <h2>Information stored on your device</h2>
+  <p>The data the app creates (live vehicle readings, trip history, GPS routes, fuel and
+  charging costs, and diagnostic (fault-code) results) is stored on your device. We do not
+  operate servers that receive this data, and we do not sell it. It leaves your device only
+  through the features described below that you turn on or use yourself.</p>
 
   <h2>Location</h2>
   <p>With your permission, OpenOBD accesses your location, including in the background,
   only while a trip recording is active and only to record its GPS route and show it on
   a map. OpenOBD stops location updates when the trip recording ends. Location data is
-  not uploaded to OpenOBD or the developer. You can turn off location access at any time
-  in system Settings; trip recording will continue without the route.</p>
+  not uploaded to OpenOBD or the developer. A recorded route is copied to your own iCloud if
+  you turn on iCloud Sync, and sent to your own Home Assistant if you turn on Trip route there.
+  You can turn off location access at any time in system Settings; trip recording will continue
+  without the route.</p>
+
+  <h2>iCloud Sync (optional)</h2>
+  <p>iCloud Sync is off unless you turn it on in Settings. When it is on, the app copies your
+  finished trips to your own iCloud: the trip summary, the recorded readings, the trip’s events,
+  the GPS route if one was recorded, and the vehicle’s VIN, which is used to match trips to the
+  right vehicle. It also copies your fuel and charging purchases and the fuel used while
+  standing still, and writes a list of your trips (OpenOBD-trips.csv) to iCloud Drive and to
+  the Files app on your device. This storage belongs to your Apple Account and we cannot see it;
+  Apple’s privacy policy applies to it. Turning the setting off stops new copies. Files that are
+  already in your iCloud stay there until you delete them in your iCloud storage settings.</p>
+
+  <h2>Home Assistant (optional)</h2>
+  <p>If you enter a webhook address in Settings, the app sends data directly to that address and
+  to no one else; it does not pass through us. You choose what is sent: live values while the
+  app is connected to your car, a summary with the recorded readings when a trip ends, and the
+  list of fault codes when it changes. Each message includes the name your vehicle has in the
+  app. The GPS route of a trip is sent only if you also turn on Trip route. The VIN is not sent.
+  Messages that cannot be delivered wait on your device and are sent later. Removing the address
+  stops sending.</p>
 
   <h2>Bluetooth and local network</h2>
   <p>OpenOBD uses Bluetooth and your local network only to connect to your OBD2 (ELM327)
   adapter and read data from your vehicle. This communication is between your device and
   the adapter; no data is sent to us.</p>
 
-  <h2>Vehicle details lookup for US-market vehicles</h2>
-  <p>When the connected vehicle has a VIN built for the US market, OpenOBD sends that VIN
+  <h2>Vehicle details lookup for North American VINs</h2>
+  <p>When the connected vehicle has a VIN in the North American format (vehicles built in the
+  US, Canada or Mexico, and vehicles built elsewhere for the US market), OpenOBD sends that VIN
   directly from your device to vPIC, the public vehicle database of the US National Highway
   Traffic Safety Administration (NHTSA, a US government agency), to look up the vehicle’s
-  model and engine size. This happens at most once per vehicle each time the app runs, and
-  again when you tap “Look up details”. Only the VIN is sent; like any web request, NHTSA
-  also sees your device’s IP address. The request does not pass through the developer, and
-  the result (model and engine size) is stored only on your device. VINs of vehicles built
-  for other markets are not sent: for those, the model is recognised from the VIN on your
+  model and engine size. This happens while the app does not know both yet, at most once per
+  vehicle each time the app runs, and again when you tap “Look up details”. Only the VIN is
+  sent; like any web request, NHTSA also sees your device’s IP address. The request does not
+  pass through the developer, and the result (model and engine size) is stored only on your
+  device. Other VINs are not sent: for those, the model is recognised from the VIN on your
   device. NHTSA handles requests under its own policies (see
   <a href="https://www.nhtsa.gov">nhtsa.gov</a>).</p>
 
-  <h2>Optional anonymous usage statistics</h2>
-  <p>The app asks once whether you want to share anonymous usage statistics, and you can
+  <h2>Optional usage statistics (Google Analytics)</h2>
+  <p>The app asks once whether you want to share usage statistics, and you can
   change your choice at any time under Settings → “Help improve OpenOBD”. It is off unless
   you allow it; until then the analytics component collects and sends nothing. If you allow
   it, the app uses Google Analytics for Firebase (a Google service) so we can see which
   vehicles and adapters are used, where connections fail, and how the app is used.</p>
   <p>The app’s own events can contain: the vehicle make, model year (derived from the VIN)
-  and fuel type, the connection type (Bluetooth or WiFi), the adapter name and OBD protocol,
-  a coarse error category (for example “timeout”), the list of sensor identifiers the
+  and fuel type, the connection type (Bluetooth or WiFi), the adapter name, its chip version and
+  the OBD protocol, a coarse error category (for example “timeout”), the list of sensor identifiers the
   vehicle did not answer, the number of stored fault codes and the fault codes themselves
   (for example “P0401”) found in a scan, the number of fault codes cleared, a rough trip
   length and duration range (for example “5–20 km”, “15–30 min”), and the app language.</p>
+  <p>They also record how the app is used: the screens and dashboard views you open, connection
+  attempts and the step at which one failed, whether the search for a Wi-Fi adapter found one,
+  the type of adapter you say you have, whether demo mode was started, whether you opened the
+  What’s New list, when the app asked for a rating, and freezes, errors or unexpected exits (the
+  screen and a duration range, not the error text). For the Founder Pack they record that the
+  purchase screen was shown, what opened it, whether a purchase was started and how it ended,
+  including an error code. Each event carries the short ID of the installed app update.</p>
   <p>From version 1.3, the Google Analytics for Firebase software in the app also collects
   standard usage information automatically: an app-instance identifier, the device model,
   operating system and app version, the country or region (derived by Google from the IP
@@ -81,8 +114,8 @@
   readings. Google processes this data under its own terms (see
   <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>), and we keep
   analytics data for a limited period in Google Analytics. You can turn the setting off at
-  any time; no further data is collected after that. OpenOBD does not use advertising
-  trackers and does not track you across other apps or websites.</p>
+  any time; no further data is collected after that. OpenOBD shows no ads, does not use the
+  advertising identifier and does not track you across other apps or websites.</p>
 
   <h2>Notifications</h2>
   <p>If you allow notifications, OpenOBD shows vehicle alerts (for example overheating or
@@ -90,8 +123,8 @@
   device. They are not sent through a server, and no alert content leaves your device.</p>
 
   <h2>Live Activity and widgets</h2>
-  <p>With the Founder Pack, OpenOBD can show live readings (speed, RPM, coolant temperature,
-  battery voltage, fuel level, trip timer and active alerts) on the Lock Screen and in the
+  <p>With the Founder Pack, OpenOBD can show live readings you choose (for example speed, RPM,
+  coolant temperature, battery voltage, fuel level, trip timer and active alerts) on the Lock Screen and in the
   Dynamic Island while connected, and a Home Screen and CarPlay widget with the last known
   readings you choose (for example battery voltage, coolant temperature, fuel, DPF load or
   odometer) and your last fault-code scan result. This information is written to a storage area on your device
@@ -101,18 +134,32 @@
   Lock Screen content can be seen by anyone holding your phone; you can turn the Live
   Activity off in Settings and remove the widget at any time.</p>
 
-  <h2>Purchases (Founder Pack)</h2>
+  <h2>Purchases (Founder Pack and RevenueCat)</h2>
   <p>The optional Founder Pack is a one-time in-app purchase handled by Apple; we never see
   your payment details. To confirm and restore the purchase, the app uses RevenueCat (a
-  purchase-management service by RevenueCat, Inc.). RevenueCat receives an anonymous,
-  randomly generated app-user identifier, your purchase history for this app (product,
-  price, currency, store transaction identifiers and dates), and standard device information
-  (such as device model, operating-system and app version, and the store country). OpenOBD
-  does not create an account for you and does not send vehicle readings, VIN, location, or
-  trip data to RevenueCat. RevenueCat processes this data under its own terms (see
-  <a href="https://www.revenuecat.com/privacy">RevenueCat’s Privacy Policy</a>). If you never
-  open the purchase screen or buy anything, the app still checks your purchase status with
-  RevenueCat when it starts, so that a previous purchase is recognised.</p>
+  purchase-management service by RevenueCat, Inc.). The app contacts RevenueCat when it starts,
+  even if you never open the purchase screen or buy anything, so that a previous purchase is
+  recognised. RevenueCat receives:</p>
+  <ul>
+    <li>your App Store purchase history for this app (product, price, currency, store
+    transaction identifiers and dates);</li>
+    <li>a random identifier created by the app, and the identifier Apple gives your device for
+    our apps only (not the advertising identifier);</li>
+    <li>if the purchase screen supplied by RevenueCat is used: that it was shown or closed, how
+    its controls were used, and whether a purchase was started, cancelled or failed;</li>
+    <li>an attribution token from Apple (AdServices). With it RevenueCat can ask Apple whether
+    the app was installed after a tap on one of our ads in the App Store, and which campaign and
+    keyword that was;</li>
+    <li>technical details that come with each request: app version, device model, system
+    version, language, App Store country and IP address.</li>
+  </ul>
+  <p>We use this to provide the Founder Pack, to see how the purchase screen works and to
+  measure our own App Store ads. OpenOBD does not send vehicle readings, VIN, location, or trip
+  data to RevenueCat. The information is not linked to your name, email or Apple Account, and we
+  don’t sell it. There is one exception you control: the draft that Send Feedback opens contains
+  the random identifier so that we can help with a purchase. If you send that email, we can
+  match the identifier to your email address. See
+  <a href="https://www.revenuecat.com/privacy">RevenueCat’s Privacy Policy</a>.</p>
 
   <h2>Maps, sharing, and support</h2>
   <p>When you view a recorded route, the map itself is supplied by the mapping service
@@ -122,21 +169,39 @@
   <p>If you choose Share, your selected trip CSV or diagnostic report (text or PDF) is handed to the
   app or person you select. Copy for AI Analysis places a diagnostic summary on your
   device clipboard; OpenOBD does not send it to an AI provider. If you paste or share
-  that summary elsewhere, the recipient service's privacy terms apply. If you choose
-  Send Feedback, OpenOBD opens a draft in your
-  mail app containing the app version, device model, operating-system version, and app
-  language; you can review or delete it before sending. Information you deliberately
-  share is then handled by the recipient and the service you chose.</p>
+  that summary elsewhere, the recipient service's privacy terms apply. If you search the web for
+  a fault code, your browser opens a Google search with the code and the car make.</p>
+  <p>If you choose Send Feedback, OpenOBD opens a draft in your mail app. It contains the app and
+  update version, device model, operating-system version, app language, the random purchase
+  identifier and the last purchase error if there was one, recent freezes or errors of the app
+  and, to help with connection problems, details of the connected vehicle and adapter and the
+  last messages exchanged with the adapter, with the VIN hidden. Depending on your mail app this
+  is an attached text file or part of the message. You can review or delete it before sending.
+  Information you deliberately share is then handled by the recipient and the service you
+  chose.</p>
+
+  <h2>Siri and Shortcuts</h2>
+  <p>If you use OpenOBD from Siri or Apple’s Shortcuts app, the result of an action (for example
+  a live value or a trip summary) is handed to the Shortcuts app on your device, and your
+  shortcut decides what happens with it. Siri requests are handled by Apple under Apple’s
+  privacy terms.</p>
 
   <h2>App updates</h2>
-  <p>The app may contact the Expo update service to check for and download app updates.
-  OpenOBD does not add vehicle readings, diagnostics, VIN, or GPS routes to those
-  requests. The service may process standard network request information under its own
-  terms.</p>
+  <p>The app contacts the Expo update service (expo.dev) when it starts and when you come back
+  to it, to check for and download app updates. The request contains the app version, the
+  platform, the ID of the installed update, a random installation token and, after a crash, a
+  short technical error message. Like any web request it also shows your IP address. OpenOBD
+  does not add vehicle readings, diagnostics, VIN, or GPS routes to those requests. Expo handles
+  them under its own terms (see <a href="https://expo.dev/privacy">Expo’s Privacy Policy</a>).</p>
 
   <h2>Data retention and deletion</h2>
-  <p>Because your data is stored only on your device, you stay in control. Deleting a trip
-  removes it from the app, and removing the app deletes all of its data from your device.</p>
+  <p>Deleting a trip removes it from the app, and removing the app deletes its data from your
+  device. Copies in your own iCloud (if you used iCloud Sync) and data already sent to your Home
+  Assistant stay there until you delete them.</p>
+  <p>Information already sent to RevenueCat and, if you allowed usage statistics, to Google
+  Analytics stays with those services when you delete the app. You can ask us about it or ask us
+  to delete it at the address below. Because it isn’t linked to your name or email, we may need
+  details such as the date of your purchase to find it.</p>
 
   <h2>Children</h2>
   <p>OpenOBD is not directed to children under 13 and does not knowingly collect data from them.</p>
